@@ -1,8 +1,9 @@
 {
   "expo": {
     "name": "Health-Care",
-    "slug": "Health-Care",
+    "slug": "health-care",
     "version": "1.0.0",
+    "scheme": "healthcare",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -20,10 +21,14 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.kaushalthakur.healthcare"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
   }
 }
