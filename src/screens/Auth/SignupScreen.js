@@ -14,12 +14,15 @@ import {
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, updateProfile, signOut } from "firebase/auth";
+
 import { auth } from "../../api/firebaseConfig";
 import { AuthContext } from "../../context/AuthContext";
 
 export default function SignupScreen({ navigation }) {
-  const { setUser } = useContext(AuthContext);
+  
+ const { setUser, setJustSignedUp } = useContext(AuthContext); // setJustSignedUp bhi le lo
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -58,45 +61,53 @@ export default function SignupScreen({ navigation }) {
     return true;
   };
 
-  const handleSignup = async () => {
-    if (!validateForm()) return;
+const handleSignup = async () => {
+  if (!validateForm()) return;
 
-    setIsLoading(true);
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      
-      // Update user profile with display name
-      await updateProfile(userCredential.user, {
-        displayName: fullName,
-      });
+  setIsLoading(true);
+  try {
+   const userCredential = await createUserWithEmailAndPassword(auth, email, password);
 
-      setUser(userCredential.user);
-      // Navigation will be handled by AuthContext
-    } catch (error) {
-      let errorMessage = "Account creation failed. Please try again.";
-      
-      switch (error.code) {
-        case 'auth/email-already-in-use':
-          errorMessage = "An account with this email already exists.";
-          break;
-        case 'auth/invalid-email':
-          errorMessage = "Please enter a valid email address.";
-          break;
-        case 'auth/operation-not-allowed':
-          errorMessage = "Email/password accounts are not enabled.";
-          break;
-        case 'auth/weak-password':
-          errorMessage = "Password is too weak. Please choose a stronger password.";
-          break;
-        default:
-          errorMessage = error.message;
-      }
-      
-      Alert.alert("Signup Failed", errorMessage);
-    } finally {
-      setIsLoading(false);
+    // ✅ Naam set karo
+
+    // ✅ Sign out so user goes to Login
+    await signOut(auth);
+       await updateProfile(userCredential.user, { displayName: fullName });
+
+
+    Alert.alert(
+      "Account Created",
+      "Your account has been created successfully. Please login to continue."
+    );
+
+    // ✅ No setUser() here
+    navigation.replace("Login");
+
+ // ✅ go to login
+  } catch (error) {
+    let errorMessage = "Account creation failed. Please try again.";
+    switch (error.code) {
+      case 'auth/email-already-in-use':
+        errorMessage = "An account with this email already exists.";
+        break;
+      case 'auth/invalid-email':
+        errorMessage = "Please enter a valid email address.";
+        break;
+      case 'auth/operation-not-allowed':
+        errorMessage = "Email/password accounts are not enabled.";
+        break;
+      case 'auth/weak-password':
+        errorMessage = "Password is too weak. Please choose a stronger password.";
+        break;
+      default:
+        errorMessage = error.message;
     }
-  };
+    Alert.alert("Signup Failed", errorMessage);
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   return (
     <SafeAreaView style={styles.container}>

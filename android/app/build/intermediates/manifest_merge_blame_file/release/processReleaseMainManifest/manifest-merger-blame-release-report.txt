@@ -1,0 +1,253 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.kaushalthakur.healthcare"
+4    android:versionCode="7"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:2:3-64
+11-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:2:20-62
+12    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+12-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:3:3-77
+12-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:3:20-75
+13    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+13-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:4:3-75
+13-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:4:20-73
+14    <uses-permission android:name="android.permission.VIBRATE" />
+14-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:5:3-63
+14-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:5:20-61
+15    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+15-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:6:3-78
+15-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:6:20-76
+16
+17    <queries>
+17-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:7:3-13:13
+18        <intent>
+18-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:8:5-12:14
+19            <action android:name="android.intent.action.VIEW" />
+19-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:9:7-58
+19-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:9:15-56
+20
+21            <category android:name="android.intent.category.BROWSABLE" />
+21-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:10:7-67
+21-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:10:17-65
+22
+23            <data android:scheme="https" />
+23-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:11:7-37
+23-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:11:13-35
+24        </intent>
+25    </queries>
+26
+27    <permission
+27-->[androidx.core:core:1.13.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\b99dd351eadcb78278fa6c77536eb9ea\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+28        android:name="com.kaushalthakur.healthcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+28-->[androidx.core:core:1.13.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\b99dd351eadcb78278fa6c77536eb9ea\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+29        android:protectionLevel="signature" />
+29-->[androidx.core:core:1.13.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\b99dd351eadcb78278fa6c77536eb9ea\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+30
+31    <uses-permission android:name="com.kaushalthakur.healthcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+31-->[androidx.core:core:1.13.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\b99dd351eadcb78278fa6c77536eb9ea\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+31-->[androidx.core:core:1.13.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\b99dd351eadcb78278fa6c77536eb9ea\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+32
+33    <application
+33-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:3-30:17
+34        android:name="com.kaushalthakur.healthcare.MainApplication"
+34-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:16-47
+35        android:allowBackup="true"
+35-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:162-188
+36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+36-->[androidx.core:core:1.13.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\b99dd351eadcb78278fa6c77536eb9ea\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+37        android:extractNativeLibs="false"
+38        android:icon="@mipmap/ic_launcher"
+38-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:81-115
+39        android:label="@string/app_name"
+39-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:48-80
+40        android:roundIcon="@mipmap/ic_launcher_round"
+40-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:116-161
+41        android:supportsRtl="true"
+41-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:221-247
+42        android:theme="@style/AppTheme" >
+42-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:14:189-220
+43        <meta-data
+43-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:15:5-83
+44            android:name="expo.modules.updates.ENABLED"
+44-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:15:16-59
+45            android:value="false" />
+45-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:15:60-81
+46        <meta-data
+46-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:16:5-105
+47            android:name="expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH"
+47-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:16:16-80
+48            android:value="ALWAYS" />
+48-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:16:81-103
+49        <meta-data
+49-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:17:5-99
+50            android:name="expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS"
+50-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:17:16-79
+51            android:value="0" />
+51-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:17:80-97
+52
+53        <activity
+53-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:5-29:16
+54            android:name="com.kaushalthakur.healthcare.MainActivity"
+54-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:15-43
+55            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode"
+55-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:44-134
+56            android:exported="true"
+56-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:256-279
+57            android:launchMode="singleTask"
+57-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:135-166
+58            android:screenOrientation="portrait"
+58-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:280-316
+59            android:theme="@style/Theme.App.SplashScreen"
+59-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:210-255
+60            android:windowSoftInputMode="adjustResize" >
+60-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:18:167-209
+61            <intent-filter>
+61-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:19:7-22:23
+62                <action android:name="android.intent.action.MAIN" />
+62-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:20:9-60
+62-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:20:17-58
+63
+64                <category android:name="android.intent.category.LAUNCHER" />
+64-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:21:9-68
+64-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:21:19-66
+65            </intent-filter>
+66            <intent-filter>
+66-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:23:7-28:23
+67                <action android:name="android.intent.action.VIEW" />
+67-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:9:7-58
+67-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:9:15-56
+68
+69                <category android:name="android.intent.category.DEFAULT" />
+69-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:25:9-67
+69-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:25:19-65
+70                <category android:name="android.intent.category.BROWSABLE" />
+70-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:10:7-67
+70-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:10:17-65
+71
+72                <data android:scheme="healthcare" />
+72-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:11:7-37
+72-->C:\Users\Kaushal\Desktop\projects\Health-Care\Health-Care\android\app\src\main\AndroidManifest.xml:11:13-35
+73            </intent-filter>
+74        </activity>
+75        <activity
+75-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:23:9-27:75
+76            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+76-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:24:13-93
+77            android:excludeFromRecents="true"
+77-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:25:13-46
+78            android:exported="false"
+78-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:26:13-37
+79            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+79-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:27:13-72
+80        <!--
+81            Service handling Google Sign-In user revocation. For apps that do not integrate with
+82            Google Sign-In, this service will never be started.
+83        -->
+84        <service
+84-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:33:9-37:51
+85            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+85-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:34:13-89
+86            android:exported="true"
+86-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:35:13-36
+87            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+87-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:36:13-107
+88            android:visibleToInstantApps="true" />
+88-->[com.google.android.gms:play-services-auth:21.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\dcd7b2d403285a7dd128c6139609c0ca\transformed\play-services-auth-21.3.0\AndroidManifest.xml:37:13-48
+89
+90        <activity
+90-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\8ae762bf31dd895c662a4d5e773dfe1b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+91            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+91-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\8ae762bf31dd895c662a4d5e773dfe1b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+92            android:exported="false"
+92-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\8ae762bf31dd895c662a4d5e773dfe1b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+93            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+93-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\8ae762bf31dd895c662a4d5e773dfe1b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+94
+95        <meta-data
+95-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\1cddbe29d7c77d460afba9bd73d40990\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+96            android:name="com.google.android.gms.version"
+96-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\1cddbe29d7c77d460afba9bd73d40990\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+97            android:value="@integer/google_play_services_version" />
+97-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\1cddbe29d7c77d460afba9bd73d40990\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+98
+99        <provider
+99-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+100            android:name="androidx.startup.InitializationProvider"
+100-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+101            android:authorities="com.kaushalthakur.healthcare.androidx-startup"
+101-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+102            android:exported="false" >
+102-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+103            <meta-data
+103-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+104                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+104-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+105                android:value="androidx.startup" />
+105-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Kaushal\.gradle\caches\8.13\transforms\e4181fd7817a0ded572ae24d9ebb1a00\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+106            <meta-data
+106-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Kaushal\.gradle\caches\8.13\transforms\77b799747a6ed5093ab22222916edb6c\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+107                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+107-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Kaushal\.gradle\caches\8.13\transforms\77b799747a6ed5093ab22222916edb6c\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+108                android:value="androidx.startup" />
+108-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Kaushal\.gradle\caches\8.13\transforms\77b799747a6ed5093ab22222916edb6c\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+109            <meta-data
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+110                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+111                android:value="androidx.startup" />
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+112        </provider>
+113
+114        <receiver
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+115            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+116            android:directBootAware="false"
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+117            android:enabled="true"
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+118            android:exported="true"
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+119            android:permission="android.permission.DUMP" >
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+120            <intent-filter>
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+121                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+121-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+122            </intent-filter>
+123            <intent-filter>
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+124                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+124-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+124-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+125            </intent-filter>
+126            <intent-filter>
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+127                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+127-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+127-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+128            </intent-filter>
+129            <intent-filter>
+129-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+130                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+130-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+130-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\032196ac6b681f7aec49382269c6c8d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+131            </intent-filter>
+132        </receiver>
+133
+134        <meta-data
+134-->[com.facebook.soloader:soloader:0.12.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\0bc8e6b43f35b3753d011a3d8519073b\transformed\soloader-0.12.1\AndroidManifest.xml:12:9-14:37
+135            android:name="com.facebook.soloader.enabled"
+135-->[com.facebook.soloader:soloader:0.12.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\0bc8e6b43f35b3753d011a3d8519073b\transformed\soloader-0.12.1\AndroidManifest.xml:13:13-57
+136            android:value="false" />
+136-->[com.facebook.soloader:soloader:0.12.1] C:\Users\Kaushal\.gradle\caches\8.13\transforms\0bc8e6b43f35b3753d011a3d8519073b\transformed\soloader-0.12.1\AndroidManifest.xml:14:13-34
+137    </application>
+138
+139</manifest>

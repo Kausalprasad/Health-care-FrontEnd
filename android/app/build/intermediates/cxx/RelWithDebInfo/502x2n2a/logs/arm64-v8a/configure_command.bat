@@ -1,0 +1,24 @@
+@echo off
+"C:\\Users\\Kaushal\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\cmake.exe" ^
+  "-HC:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\node_modules\\react-native\\ReactAndroid\\cmake-utils\\default-app-setup" ^
+  "-DCMAKE_SYSTEM_NAME=Android" ^
+  "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" ^
+  "-DCMAKE_SYSTEM_VERSION=24" ^
+  "-DANDROID_PLATFORM=android-24" ^
+  "-DANDROID_ABI=arm64-v8a" ^
+  "-DCMAKE_ANDROID_ARCH_ABI=arm64-v8a" ^
+  "-DANDROID_NDK=C:\\Users\\Kaushal\\AppData\\Local\\Android\\Sdk\\ndk\\27.0.12077973" ^
+  "-DCMAKE_ANDROID_NDK=C:\\Users\\Kaushal\\AppData\\Local\\Android\\Sdk\\ndk\\27.0.12077973" ^
+  "-DCMAKE_TOOLCHAIN_FILE=C:\\Users\\Kaushal\\AppData\\Local\\Android\\Sdk\\ndk\\27.0.12077973\\build\\cmake\\android.toolchain.cmake" ^
+  "-DCMAKE_MAKE_PROGRAM=C:\\Users\\Kaushal\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe" ^
+  "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=C:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\android\\app\\build\\intermediates\\cxx\\RelWithDebInfo\\502x2n2a\\obj\\arm64-v8a" ^
+  "-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=C:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\android\\app\\build\\intermediates\\cxx\\RelWithDebInfo\\502x2n2a\\obj\\arm64-v8a" ^
+  "-DCMAKE_BUILD_TYPE=RelWithDebInfo" ^
+  "-DCMAKE_FIND_ROOT_PATH=C:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\android\\app\\.cxx\\RelWithDebInfo\\502x2n2a\\prefab\\arm64-v8a\\prefab" ^
+  "-BC:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\android\\app\\.cxx\\RelWithDebInfo\\502x2n2a\\arm64-v8a" ^
+  -GNinja ^
+  "-DPROJECT_BUILD_DIR=C:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\android\\app\\build" ^
+  "-DPROJECT_ROOT_DIR=C:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\android" ^
+  "-DREACT_ANDROID_DIR=C:\\Users\\Kaushal\\Desktop\\projects\\Health-Care\\Health-Care\\node_modules\\react-native\\ReactAndroid" ^
+  "-DANDROID_STL=c++_shared" ^
+  "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"

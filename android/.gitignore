@@ -1,16 +1,6 @@
-# OSX
-#
-.DS_Store
-
-# Android/IntelliJ
-#
-build/
-.idea
-.gradle
-local.properties
-*.iml
-*.hprof
-.cxx/
-
-# Bundle artifacts
-*.jsbundle
+node_modules/
+*.log
+*.lock
+*.tmp
+*.swp
+*.DS_Store

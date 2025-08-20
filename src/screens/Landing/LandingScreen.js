@@ -57,7 +57,7 @@ export default function LandingScreen({ navigation }) {
                 <Ionicons name="pulse" size={30} color="#FF6B6B" />
               </View>
             </View>
-            <Text style={styles.appName}>HealthCare+</Text>
+            <Text style={styles.appName}>HealNOVA.AI</Text>
             <Text style={styles.tagline}>Your Health, Our Priority</Text>
           </View>
 

@@ -1,6 +1,6 @@
 "use client"
-
 import { useContext, useState } from "react"
+import { useEffect } from "react";
 import {
   View,
   Text,
@@ -15,42 +15,122 @@ import {
 import { LinearGradient } from "expo-linear-gradient"
 import { Ionicons } from "@expo/vector-icons"
 import { AuthContext } from "../../context/AuthContext"
+import { useNavigation } from "@react-navigation/native"
+import { getAuth } from "firebase/auth";
+import { BASE_URL } from "../../config/config";
 
 const { width } = Dimensions.get("window")
 
 export default function DashboardScreen() {
   const { logout, user } = useContext(AuthContext)
+  const navigation = useNavigation()
+
+  // Existing health data
   const [healthData, setHealthData] = useState({
     heartRate: 72,
     bloodPressure: "120/80",
     steps: 8547,
     sleep: 7.5,
   })
+
+  const saveHealthData = async () => {
+    try {
+      const auth = getAuth();
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        console.log("No user logged in");
+        return;
+      }
+
+      const token = await currentUser.getIdToken();
+      
+      const res = await fetch(`${BASE_URL}/api/health`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          heartRate: healthData.heartRate,
+          bloodPressure: healthData.bloodPressure,
+          steps: healthData.steps,
+        }),
+      });
+
+      const data = await res.json();
+      console.log("✅ Data saved successfully:", data);
+    } catch (error) {
+      console.error("❌ Error saving health data:", error);
+    }
+  };
+
+  useEffect(() => {
+    saveHealthData();
+  }, []);
+
+  // Existing AI insights
   const [aiInsights, setAiInsights] = useState([
     "Your heart rate is within normal range",
     "Consider increasing daily water intake",
     "Sleep pattern shows good consistency",
   ])
 
+  // Existing wellness data
+  const [wellnessData, setWellnessData] = useState({
+    mood: "Happy",
+    energyLevel: 8,
+    lastUpdated: "Just now",
+  })
+
+  // Existing AI report preview data
+  const [aiReportPreview, setAiReportPreview] = useState({
+    title: "Weekly Health Summary",
+    summary: "Overall health stable with good sleep. Focus on hydration.",
+    date: "Aug 4, 2025",
+    status: "Generated",
+  })
+
+  // Existing family vault preview data
+  const [familyVaultPreview, setFamilyVaultPreview] = useState([
+    { id: 1, name: "John's Vaccination Record", type: "pdf" },
+    { id: 2, name: "Sarah's Allergy Info", type: "doc" },
+  ])
+
+  // Existing reminders/alerts data
+  const [reminders, setReminders] = useState([
+    { id: 1, title: "Medication: Vitamin D", time: "9:00 AM", type: "medication" },
+    { id: 2, title: "Appointment: Dr. Lee", time: "Tomorrow, 2:00 PM", type: "appointment" },
+  ])
+
+  // Updated quick actions with Health Acre card
   const quickActions = [
+   {
+  id: 1,
+  title: "Tongue Health",
+  subtitle: "Analyze your tongue condition",
+  icon: "tongue",  // Agar aapke icon set me nahi hai toh "stethoscope" ya "medkit" bhi use kar sakte ho
+  color: "#FF6347", // Tomato red jaisa koi color chalega health related
+  action: () => handleTongueDisease(),
+},
     {
-      id: 1,
-      title: "AI Health Check",
+      id: 2,
+      title: "ANEMIC PREDICTOR",
       subtitle: "Get instant health analysis",
       icon: "medical",
       color: "#FF6B6B",
       action: () => handleAIHealthCheck(),
     },
+   {
+  id: 3,
+  title: "MediScan",
+  subtitle: "AI-powered prescription reading",
+  icon: "file-text",
+  color: "#4ECDC4",
+  action: () => handlePrescriptionReader(),
+},
+
     {
-      id: 2,
-      title: "Symptom Checker",
-      subtitle: "AI-powered diagnosis",
-      icon: "search",
-      color: "#4ECDC4",
-      action: () => handleSymptomChecker(),
-    },
-    {
-      id: 3,
+      id: 4,
       title: "Ask AI Doctor",
       subtitle: "24/7 AI consultation",
       icon: "chatbubbles",
@@ -58,34 +138,39 @@ export default function DashboardScreen() {
       action: () => handleAIDoctor(),
     },
     {
-      id: 4,
+      id: 5,
       title: "Health Insights",
       subtitle: "Personalized recommendations",
       icon: "analytics",
       color: "#96CEB4",
       action: () => handleHealthInsights(),
     },
+    {
+      id: 6,
+      title: "Health Games",
+      subtitle: "Fun wellness activities",
+      icon: "game-controller",
+      color: "#9C27B0",
+      action: () => handleHealthGames(),
+    },
   ]
 
-  const handleAIHealthCheck = () => {
-    Alert.alert("AI Health Check", "This will analyze your current health data using AI. Would you like to proceed?", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Analyze", onPress: () => console.log("AI Health Check initiated") },
-    ])
+  // NEW: Health Acre function
+  const handleTongueDisease = () => {
+   navigation.navigate("TongueDiseaseChecker")
   }
 
-  const handleSymptomChecker = () => {
-    Alert.alert("Symptom Checker", "Describe your symptoms and get AI-powered preliminary diagnosis.", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Start", onPress: () => console.log("Symptom Checker opened") },
-    ])
+  // Existing functions
+  const handleAIHealthCheck = () => {
+    navigation.navigate("NailAnalysis")
   }
+
+  const handlePrescriptionReader = () => {
+    navigation.navigate("SymptomChecker");
+  };
 
   const handleAIDoctor = () => {
-    Alert.alert("AI Doctor Consultation", "Start a conversation with our AI health assistant.", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Chat Now", onPress: () => console.log("AI Doctor chat opened") },
-    ])
+   navigation.navigate("AIDoctor");
   }
 
   const handleHealthInsights = () => {
@@ -95,6 +180,11 @@ export default function DashboardScreen() {
     ])
   }
 
+  const handleHealthGames = () => {
+    navigation.navigate("HealthGames")
+
+  }
+
   const handleLogout = () => {
     Alert.alert("Logout", "Are you sure you want to logout?", [
       { text: "Cancel", style: "cancel" },
@@ -102,15 +192,39 @@ export default function DashboardScreen() {
     ])
   }
 
+  const handleMoodSelect = (mood) => {
+    setWellnessData((prev) => ({ ...prev, mood, lastUpdated: "Just now" }))
+    console.log("Mood updated to:", mood)
+  }
+
+  const handleViewAIReport = () => {
+    Alert.alert("AI Report", "Navigating to full AI Health Report.")
+  }
+
+  const handleGoToFamilyVault = () => {
+    navigation.navigate("LoginVaultId")
+  }
+
+  const handleChatbotPress = () => {
+    navigation.navigate('ChatbotScreen');
+
+
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#2E8B57" />
+      
+      {/* Header / Welcome Section */}
       <LinearGradient colors={["#2E8B57", "#20B2AA"]} style={styles.header}>
         <View style={styles.headerContent}>
           <View style={styles.userInfo}>
-           <TouchableOpacity onPress={() => navigation.navigate("VaultMenu")}>
-  <Ionicons name="person" size={30} color="#fff" />
-</TouchableOpacity>
+            <TouchableOpacity
+              style={styles.avatarContainer}
+              onPress={() => navigation.navigate("VaultMenu")}
+            >
+              <Ionicons name="person" size={30} color="#fff" />
+            </TouchableOpacity>
             <View style={styles.welcomeText}>
               <Text style={styles.welcomeTitle}>Welcome back!</Text>
               <Text style={styles.userName}>{user?.displayName || user?.email || "User"}</Text>
@@ -123,9 +237,9 @@ export default function DashboardScreen() {
       </LinearGradient>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Health Stats Cards */}
+        {/* Quick Summary Cards - Vitals */}
         <View style={styles.statsContainer}>
-          <Text style={styles.sectionTitle}>Today's Health Stats</Text>
+          <Text style={styles.sectionTitle}>Today's Health Vitals</Text>
           <View style={styles.statsGrid}>
             <View style={[styles.statCard, { backgroundColor: "#FF6B6B" }]}>
               <Ionicons name="heart" size={24} color="#fff" />
@@ -150,25 +264,105 @@ export default function DashboardScreen() {
           </View>
         </View>
 
-        {/* AI Insights */}
+        {/* Wellness Tracker + Mood */}
         <View style={styles.insightsContainer}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>AI Health Insights</Text>
-            <Ionicons name="sparkles" size={20} color="#2E8B57" />
+            <Text style={styles.sectionTitle}>Wellness & Mood</Text>
+            <Ionicons name="happy-outline" size={20} color="#2E8B57" />
           </View>
           <View style={styles.insightsCard}>
-            {aiInsights.map((insight, index) => (
-              <View key={index} style={styles.insightItem}>
-                <View style={styles.insightIcon}>
-                  <Ionicons name="bulb" size={16} color="#2E8B57" />
-                </View>
-                <Text style={styles.insightText}>{insight}</Text>
+            <View style={styles.moodSection}>
+              <Text style={styles.moodLabel}>How are you feeling today?</Text>
+              <View style={styles.moodOptions}>
+                {["Happy", "Neutral", "Sad"].map((mood) => (
+                  <TouchableOpacity
+                    key={mood}
+                    style={[styles.moodButton, wellnessData.mood === mood && styles.moodButtonActive]}
+                    onPress={() => handleMoodSelect(mood)}
+                  >
+                    <Text style={[styles.moodButtonText, wellnessData.mood === mood && styles.moodButtonTextActive]}>
+                      {mood === "Happy" ? "😊" : mood === "Neutral" ? "😐" : "😔"} {mood}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
               </View>
-            ))}
+              <Text style={styles.moodUpdateText}>Last updated: {wellnessData.lastUpdated}</Text>
+            </View>
           </View>
         </View>
 
-        {/* Quick Actions */}
+        {/* AI Report Preview */}
+        <View style={styles.insightsContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>AI Report Preview</Text>
+            <Ionicons name="document-text-outline" size={20} color="#2E8B57" />
+          </View>
+          <View style={styles.insightsCard}>
+            <Text style={styles.reportTitle}>{aiReportPreview.title}</Text>
+            <Text style={styles.reportSummary}>{aiReportPreview.summary}</Text>
+            <View style={styles.reportMeta}>
+              <Text style={styles.reportDate}>{aiReportPreview.date}</Text>
+              <Text style={styles.reportStatus}>Status: {aiReportPreview.status}</Text>
+            </View>
+            <TouchableOpacity style={styles.viewReportButton} onPress={handleViewAIReport}>
+              <Text style={styles.viewReportButtonText}>View Full Report</Text>
+              <Ionicons name="chevron-forward" size={16} color="#2E8B57" />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Family Vault Preview */}
+        <View style={styles.insightsContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Family Vault Preview</Text>
+            <Ionicons name="folder-open-outline" size={20} color="#2E8B57" />
+          </View>
+          <View style={styles.insightsCard}>
+            {familyVaultPreview.length > 0 ? (
+              familyVaultPreview.map((item) => (
+                <View key={item.id} style={styles.familyVaultItem}>
+                  <Ionicons name={item.type === "pdf" ? "document-text" : "document"} size={20} color="#666" />
+                  <Text style={styles.familyVaultItemText}>{item.name}</Text>
+                </View>
+              ))
+            ) : (
+              <Text style={styles.emptyStateText}>No recent family vault activity.</Text>
+            )}
+            <TouchableOpacity style={styles.viewReportButton} onPress={handleGoToFamilyVault}>
+              <Text style={styles.viewReportButtonText}>Go to Family Vault</Text>
+              <Ionicons name="chevron-forward" size={16} color="#2E8B57" />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Reminders/Alerts */}
+        <View style={styles.insightsContainer}>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>Reminders & Alerts</Text>
+            <Ionicons name="notifications-outline" size={20} color="#2E8B57" />
+          </View>
+          <View style={styles.insightsCard}>
+            {reminders.length > 0 ? (
+              reminders.map((reminder) => (
+                <View key={reminder.id} style={styles.reminderItem}>
+                  <Ionicons
+                    name={reminder.type === "medication" ? "pill-outline" : "calendar-outline"}
+                    size={20}
+                    color="#2E8B57"
+                  />
+                  <View style={styles.reminderContent}>
+                    <Text style={styles.reminderTitle}>{reminder.title}</Text>
+                    <Text style={styles.reminderTime}>{reminder.time}</Text>
+                  </View>
+                </View>
+              ))
+            ) : (
+              <Text style={styles.emptyStateText}>No upcoming reminders or alerts.</Text>
+            )}
+          </View>
+        </View>
+
+        {/* Quick Actions Row (AI Health Services) - Updated with Health Acre */}
         <View style={styles.actionsContainer}>
           <Text style={styles.sectionTitle}>AI Health Services</Text>
           <View style={styles.actionsGrid}>
@@ -228,10 +422,18 @@ export default function DashboardScreen() {
           </TouchableOpacity>
         </View>
       </ScrollView>
+
+      {/* Floating Chatbot Button */}
+      <TouchableOpacity style={styles.chatbotButton} onPress={handleChatbotPress}>
+        <LinearGradient colors={["#2E8B57", "#20B2AA"]} style={styles.chatbotButtonGradient}>
+          <Ionicons name="chatbubbles" size={30} color="#fff" />
+        </LinearGradient>
+      </TouchableOpacity>
     </SafeAreaView>
   )
 }
 
+// All existing styles remain the same
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -276,7 +478,7 @@ const styles = StyleSheet.create({
     padding: 8,
     backgroundColor: "rgba(255,255,255,0.15)",
     borderRadius: 25,
-    marginLeft:-40,
+    marginLeft: -40
   },
   content: {
     flex: 1,
@@ -338,25 +540,114 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 4,
   },
-  insightItem: {
+  moodSection: {
+    alignItems: "center",
+  },
+  moodLabel: {
+    fontSize: 16,
+    fontWeight: "500",
+    color: "#333",
+    marginBottom: 15,
+  },
+  moodOptions: {
     flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 12,
+    justifyContent: "space-around",
+    width: "100%",
+    marginBottom: 15,
   },
-  insightIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: "rgba(46, 139, 87, 0.1)",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
+  moodButton: {
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderRadius: 20,
+    backgroundColor: "#f0f0f0",
+    borderWidth: 1,
+    borderColor: "#e0e0e0",
   },
-  insightText: {
-    flex: 1,
+  moodButtonActive: {
+    backgroundColor: "#2E8B57",
+    borderColor: "#2E8B57",
+  },
+  moodButtonText: {
     fontSize: 14,
     color: "#333",
-    lineHeight: 20,
+  },
+  moodButtonTextActive: {
+    color: "#fff",
+  },
+  moodUpdateText: {
+    fontSize: 12,
+    color: "#999",
+  },
+  reportTitle: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: 5,
+  },
+  reportSummary: {
+    fontSize: 14,
+    color: "#666",
+    marginBottom: 10,
+  },
+  reportMeta: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 15,
+  },
+  reportDate: {
+    fontSize: 12,
+    color: "#999",
+  },
+  reportStatus: {
+    fontSize: 12,
+    color: "#999",
+  },
+  viewReportButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    backgroundColor: "rgba(46, 139, 87, 0.1)",
+    borderRadius: 10,
+  },
+  viewReportButtonText: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: "#2E8B57",
+  },
+  familyVaultItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: "#f0f0f0",
+  },
+  familyVaultItemText: {
+    marginLeft: 10,
+    fontSize: 14,
+    color: "#333",
+  },
+  reminderItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#f0f0f0",
+  },
+  reminderContent: {
+    marginLeft: 10,
+    flex: 1,
+  },
+  reminderTitle: {
+    fontSize: 14,
+    fontWeight: "500",
+    color: "#333",
+  },
+  reminderTime: {
+    fontSize: 12,
+    color: "#999",
+    marginTop: 2,
   },
   actionsContainer: {
     marginBottom: 30,
@@ -455,5 +746,30 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#fff",
     marginLeft: 10,
+  },
+  chatbotButton: {
+    position: "absolute",
+    bottom: 30,
+    right: 20,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    overflow: "hidden",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  chatbotButtonGradient: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  emptyStateText: {
+    fontSize: 14,
+    color: "#999",
+    textAlign: "center",
+    paddingVertical: 10,
   },
 })

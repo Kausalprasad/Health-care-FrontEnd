@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.kaushalthakur.healthcare.app-mergeReleaseResources-29:/values-v16/values-v16.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Kaushal\\.gradle\\caches\\8.13\\transforms\\6282584a679b62fd623e178672264982\\transformed\\appcompat-1.7.0\\res\\values-v16\\values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "223"
+                    }
+                }
+            ]
+        }
+    ]
+}
